@@ -1,0 +1,60 @@
+{
+	"name": "n8n-nodes-tehprof-dialogs",
+	"version": "0.1.0",
+	"description": "n8n community node for TehProf Dialogs: send and receive WhatsApp, Telegram and MAX messages",
+	"license": "MIT",
+	"homepage": "https://dialogs.tehprof.kz/?utm_source=npm&utm_medium=referral",
+	"keywords": [
+		"n8n-community-node-package",
+		"whatsapp",
+		"telegram",
+		"max messenger",
+		"ai agent",
+		"chatbot",
+		"bitrix24",
+		"kommo"
+	],
+	"author": {
+		"name": "TehProf",
+		"email": "sale@tehprof.kz"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/tehprof/n8n-nodes-tehprof-dialogs.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "n8n-node build && node --test test/*.test.js",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist",
+		"!dist/tsconfig.tsbuildinfo"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/TehProfDialogsApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/TehProfDialogs/TehProfDialogs.node.js",
+			"dist/nodes/TehProfDialogs/TehProfDialogsTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.7.4",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
